@@ -85,7 +85,7 @@ model Verification {
 model Workflow {
   id        String   @id @default(cuid())
   name      String
-  createAt  DateTime @default(now())
+  createdAt DateTime @default(now()) @map("createAt")
   updatedAt DateTime @updatedAt
 
   userId String

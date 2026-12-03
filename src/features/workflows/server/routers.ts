@@ -21,7 +21,7 @@ const workflowsRouter = createTRPCRouter({
   remove: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
-      await prisma.workflow.delete({
+     return await prisma.workflow.delete({
         where: {
           id: input.id,
           userId: ctx.auth.user.id,
