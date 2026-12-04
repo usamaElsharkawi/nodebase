@@ -21,7 +21,7 @@ const workflowsRouter = createTRPCRouter({
   remove: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
-     return await prisma.workflow.delete({
+      return await prisma.workflow.delete({
         where: {
           id: input.id,
           userId: ctx.auth.user.id,
@@ -29,9 +29,14 @@ const workflowsRouter = createTRPCRouter({
       });
     }),
   updateName: protectedProcedure
-    .input(z.object({ id: z.string(), name: z.string() }))
+    .input(
+      z.object({
+        id: z.string(),
+        name: z.string().trim().min(1, "Workflow name cannot be empty"),
+      }),
+    )
     .mutation(async ({ ctx, input }) => {
-      await prisma.workflow.update({
+      return await prisma.workflow.update({
         where: {
           id: input.id,
           userId: ctx.auth.user.id,
@@ -44,7 +49,7 @@ const workflowsRouter = createTRPCRouter({
   getOne: protectedProcedure
     .input(z.object({ id: z.string() }))
     .query(({ ctx, input }) => {
-      return prisma.workflow.findUnique({
+      return prisma.workflow.findUniqueOrThrow({
         where: { id: input.id, userId: ctx.auth.user.id },
       });
     }),

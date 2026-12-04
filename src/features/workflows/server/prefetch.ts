@@ -10,3 +10,9 @@ type Input = inferInput<typeof trpc.workflows.getMany>;
 export const prefetchWorkflows = async (params?: Input) => {
   return await prefetch(trpc.workflows.getMany.queryOptions(params ?? {}));
 };
+
+
+export const prefetchWorkflow = async (id?: string) => {
+  return await prefetch(trpc.workflows.getOne.queryOptions({ id: id ?? "" }));
+};
+
